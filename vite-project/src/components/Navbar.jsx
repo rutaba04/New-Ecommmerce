@@ -8,6 +8,7 @@ function Navbar() {
       <Link to="/login" style={{color:"white",margin:"10px"}}>Login</Link>
       <Link to="/profile" style={{color:"white",margin:"10px"}}>Profile</Link>
       <Link to="/cart" style={{color:"white",margin:"10px"}}>Cart</Link>
+      <Link to="/admin" style={{color:"white",margin:"10px"}}>Admin</Link>
     </nav>
   );
 }

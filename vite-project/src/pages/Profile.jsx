@@ -1,5 +1,3 @@
-
-
 import { useEffect, useState } from "react";
 
 function Profile() {
@@ -8,7 +6,6 @@ function Profile() {
     email: "rutaba@gmail.com",
   });
 
-  
   useEffect(() => {
     const savedUser = JSON.parse(localStorage.getItem("user"));
     if (savedUser && savedUser.email) {
@@ -17,12 +14,9 @@ function Profile() {
   }, []);
 
   const handleLogout = () => {
-   
     alert("Logged out successfully!");
-  
   };
 
- 
   const getInitial = (name) => {
     return name ? name.charAt(0).toUpperCase() : "U";
   };
@@ -34,153 +28,122 @@ function Profile() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-        backgroundColor: "#f7f7f8",
+        backgroundColor: "#F7F4EF", // Warm Linen Background
         padding: "20px",
-        fontFamily: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+        fontFamily: "'Helvetica Neue', Arial, sans-serif",
       }}
     >
-     
       <div
         style={{
-          backgroundColor: "#ffffff",
-          padding: "40px",
-          borderRadius: "12px",
-          boxShadow: "0 8px 24px rgba(0,0,0,0.08)",
+          backgroundColor: "#FFFFFF",
+          padding: "45px 35px",
+          borderRadius: "8px",
+          boxShadow: "0 10px 30px rgba(44, 34, 30, 0.06)",
           width: "100%",
-          maxWidth: "420px",
-          border: "1px solid #eaeaea",
+          maxWidth: "400px",
+          border: "1px solid #EAE3D9", // Subtle Bronze Border
           textAlign: "center",
         }}
       >
-       
-        <div style={{ marginBottom: "24px" }}>
+        {/* Profile Avatar & Header */}
+        <div style={{ marginBottom: "28px" }}>
           <div
             style={{
               width: "80px",
               height: "80px",
-              backgroundColor: "#111",
-              color: "#d4af37", 
+              backgroundColor: "#2C221E", // Deep Bronze Circle
+              color: "#B89778", // Warm Gold Initial
               borderRadius: "50%",
               display: "flex",
               justifyContent: "center",
               alignItems: "center",
               fontSize: "2rem",
-              fontWeight: "bold",
+              fontWeight: "300",
               margin: "0 auto 16px auto",
-              boxShadow: "0 4px 10px rgba(0,0,0,0.15)",
+              boxShadow: "0 6px 16px rgba(44, 34, 30, 0.12)",
+              border: "2px solid #EAE3D9",
             }}
           >
             {getInitial(user.name)}
           </div>
-          <h2
-            style={{
-              margin: "0 0 6px 0",
-              fontSize: "1.6rem",
-              color: "#111",
-              letterSpacing: "0.5px",
-            }}
-          >
-            My Profile
-          </h2>
+
           <span
             style={{
-              fontSize: "0.75rem",
-              backgroundColor: "#f0f0f0",
-              color: "#555",
-              padding: "4px 12px",
-              borderRadius: "20px",
               textTransform: "uppercase",
-              letterSpacing: "1px",
+              letterSpacing: "3px",
+              fontSize: "10px",
+              color: "#B89778",
               fontWeight: "600",
+              display: "block",
+              marginBottom: "6px",
             }}
           >
             VIP Member
           </span>
+
+          <h2
+            style={{
+              margin: "0 0 10px 0",
+              fontSize: "1.7rem",
+              color: "#2C221E",
+              letterSpacing: "2px",
+              fontWeight: "400",
+              textTransform: "uppercase",
+            }}
+          >
+            My Profile
+          </h2>
+
+          <div
+            style={{
+              width: "35px",
+              height: "2px",
+              backgroundColor: "#B89778",
+              margin: "0 auto",
+            }}
+          ></div>
         </div>
 
-       
+        {/* Info Card */}
         <div
           style={{
-            backgroundColor: "#fafafa",
-            borderRadius: "8px",
-            padding: "20px",
+            backgroundColor: "#FAF8F5",
+            borderRadius: "6px",
+            padding: "22px 20px",
             textAlign: "left",
-            marginBottom: "25px",
-            border: "1px solid #eee",
+            marginBottom: "28px",
+            border: "1px solid #E3DCD3",
           }}
         >
-          
           <div style={{ marginBottom: "16px" }}>
-            <span
-              style={{
-                display: "block",
-                fontSize: "0.75rem",
-                color: "#888",
-                textTransform: "uppercase",
-                letterSpacing: "0.5px",
-                fontWeight: "600",
-                marginBottom: "4px",
-              }}
-            >
-              Full Name
-            </span>
-            <p
-              style={{
-                margin: 0,
-                fontSize: "1.05rem",
-                color: "#222",
-                fontWeight: "600",
-              }}
-            >
-              {user.name}
-            </p>
+            <span style={labelStyle}>Full Name</span>
+            <p style={valueStyle}>{user.name}</p>
           </div>
 
-          <hr style={{ border: "none", borderTop: "1px solid #eee", margin: "12px 0" }} />
+          <hr style={{ border: "none", borderTop: "1px solid #EAE3D9", margin: "14px 0" }} />
 
           <div>
-            <span
-              style={{
-                display: "block",
-                fontSize: "0.75rem",
-                color: "#888",
-                textTransform: "uppercase",
-                letterSpacing: "0.5px",
-                fontWeight: "600",
-                marginBottom: "4px",
-              }}
-            >
-              Email Address
-            </span>
-            <p
-              style={{
-                margin: 0,
-                fontSize: "1.05rem",
-                color: "#222",
-                fontWeight: "500",
-              }}
-            >
-              {user.email}
-            </p>
+            <span style={labelStyle}>Email Address</span>
+            <p style={valueStyle}>{user.email}</p>
           </div>
         </div>
 
-       
+        {/* Logout Button */}
         <button
           onClick={handleLogout}
           style={{
             width: "100%",
-            padding: "12px",
-            backgroundColor: "#111",
-            color: "#fff",
+            padding: "13px",
+            backgroundColor: "#2C221E",
+            color: "#F7F4EF",
             border: "none",
-            borderRadius: "6px",
-            fontSize: "0.9rem",
+            borderRadius: "3px",
+            fontSize: "0.85rem",
             fontWeight: "600",
-            letterSpacing: "1px",
+            letterSpacing: "2px",
             cursor: "pointer",
             textTransform: "uppercase",
-            transition: "background-color 0.2s",
+            transition: "opacity 0.2s ease",
           }}
         >
           Log Out
@@ -189,5 +152,22 @@ function Profile() {
     </div>
   );
 }
+
+const labelStyle = {
+  display: "block",
+  fontSize: "0.72rem",
+  color: "#8C7A6B",
+  textTransform: "uppercase",
+  letterSpacing: "1px",
+  fontWeight: "600",
+  marginBottom: "4px",
+};
+
+const valueStyle = {
+  margin: 0,
+  fontSize: "1.05rem",
+  color: "#2C221E",
+  fontWeight: "500",
+};
 
 export default Profile;
