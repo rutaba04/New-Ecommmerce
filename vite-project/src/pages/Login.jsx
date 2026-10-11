@@ -1,163 +1,87 @@
 import { useState } from "react";
+import { useNavigate, Link } from "react-router-dom";
 
-function Login() {
+export default function Login({ onLoginSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+  const navigate = useNavigate();
 
   const handleLogin = (e) => {
     e.preventDefault();
+    const savedUser = localStorage.getItem("scholarship_user");
 
-    if (!email || !password) {
-      alert("Please enter both email and password!");
-      return;
+    if (savedUser) {
+      const user = JSON.parse(savedUser);
+      if (user.email === email && user.password === password) {
+        onLoginSuccess(user);
+        navigate("/");
+        return;
+      }
     }
-
-    const user = JSON.parse(localStorage.getItem("user"));
-
-    if (
-      user &&
-      user.email === email &&
-      user.password === password
-    ) {
-      alert(`Welcome back, ${user.name || "Customer"}! Login Successful.`);
-      
-      setEmail("");
-      setPassword("");
-    } else {
-      alert("Invalid Email or Password. Please try again.");
-    }
+    setError("Invalid email or password. Please check your credentials.");
   };
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        backgroundColor: "#F7F4EF", // Warm Linen Background
-        padding: "20px",
-        fontFamily: "'Helvetica Neue', Arial, sans-serif",
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: "#FFFFFF",
-          padding: "45px 35px",
-          borderRadius: "8px",
-          boxShadow: "0 10px 30px rgba(44, 34, 30, 0.06)",
-          width: "100%",
-          maxWidth: "400px",
-          border: "1px solid #EAE3D9", // Subtle Bronze Border
-        }}
-      >
-        <div style={{ textAlign: "center", marginBottom: "32px" }}>
-          <span
-            style={{
-              textTransform: "uppercase",
-              letterSpacing: "3px",
-              fontSize: "11px",
-              color: "#B89778", // Warm Gold Subtitle
-              fontWeight: "600",
-              display: "block",
-              marginBottom: "8px",
-            }}
-          >
-            Welcome Back
+    <div className="min-h-[80vh] flex items-center justify-center px-4">
+      <div className="max-w-md w-full bg-white rounded-3xl shadow-xl border border-emerald-100 p-8 relative overflow-hidden">
+        {/* Decorative Top Accent */}
+        <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+
+        <div className="text-center mb-8 mt-2">
+          <span className="inline-flex items-center justify-center w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl text-2xl mb-3 shadow-sm">
+            ✨
           </span>
-          <h2
-            style={{
-              margin: "0 0 10px 0",
-              fontSize: "1.7rem",
-              color: "#2C221E", // Deep Bronze Text
-              letterSpacing: "2px",
-              fontWeight: "400",
-              textTransform: "uppercase",
-            }}
-          >
-            Member Login
-          </h2>
-          <div
-            style={{
-              width: "35px",
-              height: "2px",
-              backgroundColor: "#B89778",
-              margin: "0 auto 12px auto",
-            }}
-          ></div>
-          <p style={{ margin: 0, color: "#8C7A6B", fontSize: "0.85rem", lineHeight: "1.5" }}>
-            Sign in to access your luxury account & order history.
-          </p>
+          <h2 className="text-2xl font-black text-slate-800 tracking-tight">Welcome Back</h2>
+          <p className="text-slate-500 text-sm mt-1">Access your scholarship matches instantly</p>
         </div>
 
-        <form onSubmit={handleLogin}>
-          <div style={{ marginBottom: "20px" }}>
-            <label style={labelStyle}>Email Address</label>
+        {error && (
+          <div className="mb-6 p-4 bg-rose-50 border border-rose-100 text-rose-600 text-sm rounded-2xl flex items-center gap-2">
+            <span>⚠️</span> {error}
+          </div>
+        )}
+
+        <form onSubmit={handleLogin} className="space-y-5">
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Email Address</label>
             <input
               type="email"
-              placeholder="e.g. rutaba@example.com"
+              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              style={inputStyle}
+              placeholder="student@university.com"
+              className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all text-sm"
             />
           </div>
 
-          <div style={{ marginBottom: "28px" }}>
-            <label style={labelStyle}>Password</label>
+          <div>
+            <label className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Password</label>
             <input
               type="password"
-              placeholder="••••••••"
+              required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              style={inputStyle}
+              placeholder="••••••••"
+              className="w-full px-4 py-3.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-600 transition-all text-sm"
             />
           </div>
 
           <button
             type="submit"
-            style={{
-              width: "100%",
-              padding: "13px",
-              backgroundColor: "#2C221E", // Deep Espresso / Bronze Button
-              color: "#F7F4EF",
-              border: "none",
-              borderRadius: "3px",
-              fontSize: "0.85rem",
-              fontWeight: "600",
-              letterSpacing: "2px",
-              cursor: "pointer",
-              textTransform: "uppercase",
-              transition: "opacity 0.2s ease",
-            }}
+            className="w-full py-3.5 px-4 bg-emerald-600 text-white font-semibold rounded-xl shadow-lg shadow-emerald-600/20 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 active:scale-[0.99] transition-all text-sm"
           >
-            Log In
+            Sign In
           </button>
         </form>
+
+        <p className="text-center text-sm text-slate-500 mt-8">
+          Don't have an account?{" "}
+          <Link to="/signup" className="font-bold text-emerald-600 hover:text-emerald-700 transition-colors">
+            Create account
+          </Link>
+        </p>
       </div>
     </div>
   );
 }
-
-const labelStyle = {
-  display: "block",
-  marginBottom: "7px",
-  fontSize: "0.75rem",
-  fontWeight: "600",
-  color: "#2C221E",
-  textTransform: "uppercase",
-  letterSpacing: "1px",
-};
-
-const inputStyle = {
-  width: "100%",
-  padding: "12px 14px",
-  borderRadius: "4px",
-  border: "1px solid #E3DCD3",
-  backgroundColor: "#FAF8F5",
-  fontSize: "0.9rem",
-  color: "#2C221E",
-  outline: "none",
-  boxSizing: "border-box",
-};
-
-export default Login;

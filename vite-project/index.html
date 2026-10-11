@@ -1,13 +1,761 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>vite-project</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ScholarshipMatch AI 🇵🇰</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Firebase SDKs (Configured with ecommerce-bc422) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyAiD9-kQhBF0VqgVB4qaPWIG7LyXOX4DCQ",
+      authDomain: "ecommerce-bc422.firebaseapp.com",
+      projectId: "ecommerce-bc422",
+      storageBucket: "ecommerce-bc422.firebasestorage.app",
+      messagingSenderId: "738000989770",
+      appId: "1:738000989770:web:b1b28448ee6c13abec40b3"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Make Firebase globally accessible
+    window.db = db;
+    window.collection = collection;
+    window.getDocs = getDocs;
+    window.addDoc = addDoc;
+    window.deleteDoc = deleteDoc;
+    window.doc = doc;
+    window.onSnapshot = onSnapshot;
+
+    window.dispatchEvent(new Event('firebase-ready'));
+  </script>
+</head>
+<body class="bg-[#030e0a] text-white min-h-screen font-sans flex flex-col justify-between selection:bg-emerald-500 selection:text-white relative">
+
+  <!-- Header / Navbar -->
+  <header class="max-w-6xl mx-auto w-full px-6 py-5 flex items-center justify-between border-b border-emerald-950/60 sticky top-0 bg-[#030e0a]/90 backdrop-blur-md z-40">
+    <div class="flex items-center gap-2.5 cursor-pointer" onclick="goHome()">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center font-bold text-black shadow-lg shadow-emerald-900/40 text-lg">
+        🎓
+      </div>
+      <span class="font-bold text-xl tracking-tight text-white">ScholarshipMatch <span class="text-emerald-400">AI</span> 🇵🇰</span>
+    </div>
+
+    <!-- Auth Buttons (Before Login) -->
+    <div id="navAuthButtons" class="flex items-center gap-3">
+      <button onclick="openModal('login')" class="text-sm text-gray-300 hover:text-white transition font-medium px-4 py-2 cursor-pointer">
+        Login
+      </button>
+      <button onclick="openModal('signup')" class="bg-gradient-to-r from-emerald-400 to-teal-300 text-black font-semibold text-sm px-5 py-2.5 rounded-full shadow-lg shadow-emerald-500/20 hover:scale-[1.02] transition cursor-pointer">
+        ✦ Register Profile
+      </button>
+    </div>
+
+    <!-- User Profile Bar (After Login) -->
+    <div id="userProfileBar" class="hidden items-center gap-4">
+      <button id="adminToggleBtn" onclick="toggleAdminView()" class="hidden bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs px-3.5 py-1.5 rounded-lg hover:bg-emerald-500/30 transition cursor-pointer">
+        Admin Panel
+      </button>
+      <div class="text-right">
+        <p id="navUserName" class="text-sm font-semibold text-emerald-400">User</p>
+        <p id="navUserRole" class="text-[10px] uppercase tracking-wider text-gray-400">Student Portal</p>
+      </div>
+      <button onclick="logout()" class="bg-red-500/10 border border-red-500/30 text-red-400 text-xs px-3.5 py-1.5 rounded-lg hover:bg-red-500/20 transition cursor-pointer">
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= PUBLIC LANDING PAGE (LONG HOME) ================= -->
+  <div id="publicHomeWrapper">
+    
+    <!-- Hero Section -->
+    <main id="heroSection" class="max-w-5xl mx-auto px-6 pt-20 pb-16 text-center flex flex-col items-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold mb-6">
+        <span>✨ AI-Powered Pakistan Scholarship Engine</span>
+      </div>
+      <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 text-white leading-tight">
+        Find Fully-Funded <span class="text-emerald-400">Scholarships</span> Instantly
+      </h1>
+      <p class="text-gray-300 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+        Stop manually searching hundreds of portals. Our smart algorithm matches your GPA, major, and eligibility against verified national and international funding opportunities.
+      </p>
+
+      <!-- Exact Match Buttons Box from Image -->
+      <div class="flex flex-col sm:flex-row justify-center gap-4 w-full max-w-xl mx-auto mb-6">
+        <button onclick="openModal('login')" class="flex-1 bg-gradient-to-r from-emerald-400 to-teal-300 text-black font-bold py-4 px-6 rounded-2xl shadow-xl shadow-emerald-500/20 hover:scale-[1.01] transition flex items-center justify-center gap-2 cursor-pointer text-sm">
+          <span>Login to Access Portal</span>
+          <span class="text-lg">→</span>
+        </button>
+        <button onclick="openModal('signup')" class="flex-1 bg-[#071711] border border-emerald-900/80 text-white font-bold py-4 px-6 rounded-2xl hover:bg-emerald-950/60 transition cursor-pointer text-sm shadow-lg">
+          Register Student Profile
+        </button>
+      </div>
+
+      <!-- Admin Quick Access Bar -->
+      <div class="w-full max-w-xl mx-auto bg-[#071711] border border-emerald-900/60 rounded-2xl px-5 py-3.5 flex items-center justify-between shadow-xl">
+        <div class="flex items-center gap-2 text-xs text-gray-400">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-emerald-400"></i>
+          <span>Admin Portal Access:</span>
+        </div>
+        <button onclick="quickAdminLogin()" class="text-emerald-400 font-semibold text-xs hover:underline cursor-pointer flex items-center gap-1">
+          Login as Admin
+        </button>
+      </div>
+    </main>
+
+    <!-- Platform Quick Metrics -->
+    <section class="max-w-6xl mx-auto px-6 py-8 border-y border-emerald-950/60 my-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-emerald-400">100%</p>
+          <p class="text-xs text-gray-400 mt-1">Verified Grants</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-emerald-400">PKR 50M+</p>
+          <p class="text-xs text-gray-400 mt-1">Total Aid Pool</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-emerald-400">Instant</p>
+          <p class="text-xs text-gray-400 mt-1">GPA Eligibility Check</p>
+        </div>
+        <div>
+          <p class="text-2xl md:text-3xl font-extrabold text-emerald-400">Realtime</p>
+          <p class="text-xs text-gray-400 mt-1">Firestore Database</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="max-w-6xl mx-auto px-6 py-16">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">Why Choose ScholarshipMatch AI?</h2>
+        <p class="text-sm text-gray-400">Everything you need to discover, track, and secure funding for your higher education journey.</p>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#071711] border border-emerald-900/60 rounded-3xl p-6 hover:border-emerald-500/40 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl font-bold mb-4">
+            ⚡
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Live GPA Matching</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">Instantly filter grants based on your exact GPA and major discipline so you only apply where you qualify.</p>
+        </div>
+
+        <div class="bg-[#071711] border border-emerald-900/60 rounded-3xl p-6 hover:border-emerald-500/40 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl font-bold mb-4">
+            🔥
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Real-Time Firestore Sync</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">All active postings and student application submissions sync directly with secure cloud databases instantly.</p>
+        </div>
+
+        <div class="bg-[#071711] border border-emerald-900/60 rounded-3xl p-6 hover:border-emerald-500/40 transition">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xl font-bold mb-4">
+            🛡️
+          </div>
+          <h3 class="text-lg font-bold text-white mb-2">Admin Management Console</h3>
+          <p class="text-xs text-gray-400 leading-relaxed">Administrators can easily publish new scholarship opportunities, edit requirements, and manage listings on the fly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="max-w-6xl mx-auto px-6 py-16 border-t border-emerald-950/60">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-2xl md:text-3xl font-bold text-white mb-3">How It Works in 3 Simple Steps</h2>
+        <p class="text-sm text-gray-400">Get matched with your dream scholarship in minutes.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center px-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-400 text-black font-bold text-lg flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-400/20">1</div>
+          <h3 class="text-base font-bold text-white mb-2">Register Your Profile</h3>
+          <p class="text-xs text-gray-400">Sign up with your credentials and input your academic background, major, and current GPA.</p>
+        </div>
+        <div class="text-center px-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-400 text-black font-bold text-lg flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-400/20">2</div>
+          <h3 class="text-base font-bold text-white mb-2">View Smart Matches</h3>
+          <p class="text-xs text-gray-400">Our engine instantly highlights eligible grants and filters out listings where criteria aren't met.</p>
+        </div>
+        <div class="text-center px-4">
+          <div class="w-12 h-12 rounded-full bg-emerald-400 text-black font-bold text-lg flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-400/20">3</div>
+          <h3 class="text-base font-bold text-white mb-2">Apply & Track</h3>
+          <p class="text-xs text-gray-400">Submit your portfolio links and statements directly into the secure cloud portal with one click.</p>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= STUDENT DASHBOARD SECTION ================= -->
+  <main id="dashboardSection" class="max-w-6xl mx-auto w-full px-6 py-8 flex-1 hidden">
+    
+    <!-- Student Eligibility Checker -->
+    <div class="bg-[#071711] border border-emerald-900/80 rounded-3xl p-6 mb-8 shadow-2xl">
+      <div class="flex items-center justify-between mb-4 flex-wrap gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-white flex items-center gap-2">
+            <span>👤</span> Student Eligibility Checker
+          </h2>
+          <p class="text-xs text-gray-400 mt-1">Adjust your academic stats to see live eligibility matching.</p>
+        </div>
+        <span class="text-xs bg-emerald-950 border border-emerald-800 text-emerald-400 px-3 py-1 rounded-full font-mono">
+          AI Match Active
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Your GPA (0.0 - 4.0)</label>
+          <input 
+            type="number" step="0.1" min="0" max="4.0" id="userGpaInput" value="3.2" 
+            oninput="renderScholarships()"
+            class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-emerald-400 font-semibold focus:border-emerald-400 outline-none"
+          />
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Your Field / Discipline</label>
+          <select id="userFieldInput" onchange="renderScholarships()" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none">
+            <option value="Computer Science">Computer Science</option>
+            <option value="Software Engineering">Software Engineering</option>
+            <option value="Information Technology">Information Technology</option>
+            <option value="Any">General / Any</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Filter Opportunities</label>
+          <select id="filterStatusInput" onchange="renderScholarships()" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none">
+            <option value="all">All Opportunities</option>
+            <option value="eligible">Eligible to Apply Only</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid Header -->
+    <div class="mb-4 flex items-center justify-between">
+      <h3 class="text-lg font-bold text-white">Available Grants (Live Firestore Sync)</h3>
+      <p id="matchCountText" class="text-xs text-gray-400"></p>
+    </div>
+
+    <!-- Dynamic Scholarship Cards Grid -->
+    <div id="scholarshipsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- ================= ADMIN PANEL SECTION ================= -->
+  <main id="adminSection" class="max-w-4xl mx-auto w-full px-6 py-8 flex-1 hidden">
+    
+    <!-- Admin Top Bar with Switch Button -->
+    <div class="bg-[#071711] border border-emerald-900/80 rounded-3xl p-6 md:p-8 shadow-2xl mb-8 flex items-center justify-between flex-wrap gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-white flex items-center gap-2">
+          <span>🛡️</span> Admin Management Console
+        </h2>
+        <p class="text-xs text-gray-400 mt-1">Publish and manage verified grants directly in Firestore.</p>
+      </div>
+
+      <button onclick="toggleAdminView()" class="bg-emerald-400 text-black font-bold text-xs px-4 py-2.5 rounded-xl hover:bg-emerald-300 transition cursor-pointer flex items-center gap-2 shadow-lg shadow-emerald-400/20">
+        <i data-lucide="eye" class="w-4 h-4"></i>
+        <span>Switch to Student View</span>
+      </button>
+    </div>
+
+    <!-- Form: Add New Scholarship Entry -->
+    <div class="bg-[#071711] border border-emerald-900/80 rounded-3xl p-6 md:p-8 shadow-2xl mb-8">
+      <h3 class="text-lg font-bold text-white mb-1 flex items-center gap-2">
+        <i data-lucide="plus-circle" class="w-5 h-5 text-emerald-400"></i>
+        Publish New Fully-Funded Grant
+      </h3>
+      <p class="text-xs text-gray-400 mb-6">Fill out the details below to broadcast a new scholarship opportunity.</p>
+
+      <form onsubmit="handleAddNewScholarship(event)" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Scholarship Title</label>
+            <input type="text" id="adminTitle" required placeholder="e.g. National AI Research Grant" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Award Amount</label>
+            <input type="text" id="adminAmount" required placeholder="e.g. $5,000" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Minimum GPA Required</label>
+            <input type="number" step="0.1" min="0" max="4.0" id="adminGpa" required value="3.0" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Field / Discipline</label>
+            <select id="adminField" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none">
+              <option value="Computer Science">Computer Science</option>
+              <option value="Software Engineering">Software Engineering</option>
+              <option value="Information Technology">Information Technology</option>
+              <option value="Any">General / Any</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-gray-300 mb-1">Application Deadline</label>
+            <input type="date" id="adminDeadline" required class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Description</label>
+          <textarea id="adminDesc" rows="2" required placeholder="Brief description of the grant opportunity..." class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Requirements (Comma Separated)</label>
+          <input type="text" id="adminReqs" required placeholder="Minimum 3.0 GPA, Portfolio link, Recommendation letter" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-2.5 text-sm text-white focus:border-emerald-400 outline-none" />
+        </div>
+
+        <button type="submit" class="w-full bg-gradient-to-r from-emerald-400 to-teal-300 text-black font-bold py-3.5 rounded-xl shadow-lg hover:opacity-95 transition cursor-pointer">
+          + Publish Scholarship Entry to Firestore
+        </button>
+      </form>
+    </div>
+
+    <!-- Active Firestore List -->
+    <div class="bg-[#071711] border border-emerald-900/80 rounded-3xl p-6 md:p-8 shadow-2xl">
+      <h3 class="text-lg font-bold text-white mb-4">Firestore Active Postings</h3>
+      <div id="adminPostingsList" class="space-y-3"></div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center py-6 text-xs text-gray-500 border-t border-emerald-950 mt-auto">
+    ScholarshipMatch AI 🇵🇰 — Empowering Students Worldwide.
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div id="authModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-[#071711] border border-emerald-900/80 rounded-3xl p-8 max-w-md w-full relative shadow-2xl">
+      <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      <div class="text-center mb-6">
+        <h2 id="modalTitle" class="text-2xl font-bold text-white">Welcome Back</h2>
+        <p id="modalSubtitle" class="text-xs text-gray-400 mt-1">Access your saved scholarships & AI profile</p>
+      </div>
+      <form id="authForm" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        <div id="nameFieldContainer" class="hidden">
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Full Name</label>
+          <input type="text" id="fullName" placeholder="e.g. Rutaba" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-3 text-sm text-white focus:border-emerald-400 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Email Address</label>
+          <input type="email" id="authEmail" required placeholder="name@example.com" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-3 text-sm text-white focus:border-emerald-400 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1.5">Password</label>
+          <input type="password" id="authPass" required placeholder="••••••••" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-4 py-3 text-sm text-white focus:border-emerald-400 outline-none" />
+        </div>
+        <button type="submit" id="submitBtn" class="w-full bg-gradient-to-r from-emerald-400 to-teal-300 text-black font-bold py-3.5 rounded-xl shadow-lg cursor-pointer">
+          Login to Portal
+        </button>
+      </form>
+      <div class="text-center mt-6 text-xs text-gray-400" id="switchTextContainer">
+        Don't have an account? <span onclick="switchMode()" class="text-emerald-400 font-semibold hover:underline cursor-pointer">Sign up</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION MODAL -->
+  <div id="applyModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+    <div class="bg-[#071711] border border-emerald-900/80 rounded-3xl p-6 max-w-lg w-full relative shadow-2xl">
+      <button onclick="closeApplyModal()" class="absolute top-5 right-5 text-gray-400 hover:text-white text-xl font-bold cursor-pointer">✕</button>
+      <h3 id="applyModalTitle" class="text-xl font-bold text-emerald-400 mb-1">Apply for Scholarship</h3>
+      <p id="applyModalAmount" class="text-xs text-gray-300 mb-4"></p>
+      
+      <div id="applyRequirementsList" class="bg-[#030e0a] p-4 rounded-xl border border-emerald-950 mb-4 text-xs text-gray-300 space-y-1"></div>
+
+      <form onsubmit="submitApplication(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Portfolio or GitHub Link</label>
+          <input type="url" id="applicantPortfolio" required placeholder="https://github.com/username" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-400 outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-gray-300 mb-1">Personal Statement / Notes</label>
+          <textarea id="applicantStatement" rows="3" placeholder="Why should you be selected for this grant?" class="w-full bg-[#030e0a] border border-emerald-900/60 rounded-xl px-3 py-2 text-sm text-white focus:border-emerald-400 outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-3 rounded-xl transition cursor-pointer">
+          Confirm & Save Application to Firestore
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- JavaScript Logic -->
+  <script>
+    let scholarshipsData = [];
+    let currentUser = null;
+    let currentMode = 'login';
+    let selectedScholarship = null;
+    let isAdminView = false;
+
+    window.addEventListener('firebase-ready', () => {
+      fetchScholarshipsFromFirestore();
+    });
+
+    function fetchScholarshipsFromFirestore() {
+      try {
+        window.onSnapshot(window.collection(window.db, "scholarships"), (snapshot) => {
+          scholarshipsData = [];
+          snapshot.forEach((docSnap) => {
+            scholarshipsData.push({ id: docSnap.id, ...docSnap.data() });
+          });
+          
+          if (scholarshipsData.length === 0) {
+            seedInitialData();
+          } else {
+            if (isAdminView) {
+              renderAdminPostings();
+            } else {
+              renderScholarships();
+            }
+          }
+        }, (error) => {
+          console.error("Firestore Error:", error);
+        });
+      } catch (err) {
+        console.error("Error setting up Firestore snapshot:", err);
+      }
+    }
+
+    async function seedInitialData() {
+      const initialItems = [
+        {
+          title: "National STEM Achievers Grant",
+          gpaMin: 3.2,
+          field: "Computer Science",
+          amount: "$5,000",
+          deadline: "2026-11-30",
+          description: "For undergraduate students pursuing technology and engineering degrees.",
+          requirements: ["Minimum 3.2 GPA", "Enrolled in CS/SE", "Submit a 500-word essay"]
+        },
+        {
+          title: "Future Women in Tech Scholarship",
+          gpaMin: 3.0,
+          field: "Software Engineering",
+          amount: "$3,500",
+          deadline: "2026-12-15",
+          description: "Supporting women breaking barriers in software development and IT.",
+          requirements: ["Minimum 3.0 GPA", "Portfolio link required", "Resume"]
+        }
+      ];
+
+      for (let item of initialItems) {
+        await window.addDoc(window.collection(window.db, "scholarships"), item);
+      }
+    }
+
+    function openModal(mode) {
+      currentMode = mode;
+      const modal = document.getElementById('authModal');
+      const title = document.getElementById('modalTitle');
+      const subtitle = document.getElementById('modalSubtitle');
+      const nameContainer = document.getElementById('nameFieldContainer');
+      const submitBtn = document.getElementById('submitBtn');
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (mode === 'login') {
+        title.innerText = 'Welcome Back!';
+        subtitle.innerText = 'Access your saved scholarships & AI profile';
+        nameContainer.classList.add('hidden');
+        submitBtn.innerText = 'Login to Portal';
+      } else {
+        title.innerText = 'Create Student Account';
+        subtitle.innerText = 'Start tracking fully-funded scholarships instantly';
+        nameContainer.classList.remove('hidden');
+        submitBtn.innerText = 'Register Profile';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('authModal').classList.add('hidden');
+      document.getElementById('authModal').classList.remove('flex');
+    }
+
+    function switchMode() {
+      openModal(currentMode === 'login' ? 'signup' : 'login');
+    }
+
+    function quickAdminLogin() {
+      document.getElementById('authEmail').value = 'admin@scholarship.pk';
+      document.getElementById('authPass').value = 'admin123';
+      openModal('login');
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const emailVal = document.getElementById('authEmail').value;
+      const nameVal = document.getElementById('fullName').value || (emailVal.includes('admin') ? 'Administrator' : 'Rutaba');
+      
+      const isAdmin = emailVal.toLowerCase().includes('admin');
+      
+      currentUser = { name: nameVal, email: emailVal, isAdmin: isAdmin };
+
+      document.getElementById('publicHomeWrapper').classList.add('hidden');
+      document.getElementById('navAuthButtons').classList.add('hidden');
+      document.getElementById('userProfileBar').classList.remove('hidden');
+      document.getElementById('userProfileBar').classList.add('flex');
+      
+      if (isAdmin) {
+        isAdminView = true;
+        document.getElementById('adminToggleBtn').classList.remove('hidden');
+        document.getElementById('adminToggleBtn').classList.add('inline-block');
+        document.getElementById('navUserRole').innerText = 'Administrator';
+        document.getElementById('dashboardSection').classList.add('hidden');
+        document.getElementById('adminSection').classList.remove('hidden');
+        renderAdminPostings();
+      } else {
+        isAdminView = false;
+        document.getElementById('adminToggleBtn').classList.add('hidden');
+        document.getElementById('navUserRole').innerText = 'Student Portal';
+        document.getElementById('adminSection').classList.add('hidden');
+        document.getElementById('dashboardSection').classList.remove('hidden');
+        renderScholarships();
+      }
+
+      document.getElementById('navUserName').innerText = currentUser.name;
+      closeModal();
+      lucide.createIcons();
+    }
+
+    function goHome() {
+      if (!currentUser) {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      isAdminView = false;
+      document.getElementById('publicHomeWrapper').classList.remove('hidden');
+      document.getElementById('navAuthButtons').classList.remove('hidden');
+      document.getElementById('userProfileBar').classList.add('hidden');
+      document.getElementById('dashboardSection').classList.add('hidden');
+      document.getElementById('adminSection').classList.add('hidden');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+
+    function toggleAdminView() {
+      isAdminView = !isAdminView;
+      const dash = document.getElementById('dashboardSection');
+      const adminSec = document.getElementById('adminSection');
+      const toggleBtn = document.getElementById('adminToggleBtn');
+
+      if (isAdminView) {
+        dash.classList.add('hidden');
+        adminSec.classList.remove('hidden');
+        if(toggleBtn) toggleBtn.innerText = 'Student Portal';
+        renderAdminPostings();
+      } else {
+        adminSec.classList.add('hidden');
+        dash.classList.remove('hidden');
+        if(toggleBtn) toggleBtn.innerText = 'Admin Panel';
+        renderScholarships();
+      }
+      lucide.createIcons();
+    }
+
+    function isEligible(item, userGpa, userField) {
+      const gpaMatch = userGpa >= item.gpaMin;
+      const fieldMatch = item.field === "Any" || item.field.toLowerCase() === userField.toLowerCase();
+      return gpaMatch && fieldMatch;
+    }
+
+    function renderScholarships() {
+      const userGpa = parseFloat(document.getElementById('userGpaInput').value) || 0;
+      const userField = document.getElementById('userFieldInput').value;
+      const filterMode = document.getElementById('filterStatusInput').value;
+      const grid = document.getElementById('scholarshipsGrid');
+      
+      grid.innerHTML = '';
+      let matchCount = 0;
+
+      scholarshipsData.forEach(item => {
+        const eligible = isEligible(item, userGpa, userField);
+
+        if (filterMode === 'eligible' && !eligible) return;
+        matchCount++;
+
+        const card = document.createElement('div');
+        card.className = `bg-[#071711] border rounded-2xl p-6 flex flex-col justify-between transition hover:border-emerald-500/50 ${
+          eligible ? 'border-emerald-800/80' : 'border-red-950/50 opacity-75'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs px-2.5 py-1 rounded-full font-bold ${
+                eligible ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-400' : 'bg-red-500/10 border border-red-500/30 text-red-400'
+              }">
+                ${eligible ? '✓ Eligible to Apply' : '✕ Criteria Unmet'}
+              </span>
+              <span class="text-xs text-gray-400">Min GPA: ${item.gpaMin}</span>
+            </div>
+
+            <h4 class="text-lg font-bold text-white mb-2">${item.title}</h4>
+            <p class="text-xs text-gray-400 mb-4 line-clamp-2">${item.description}</p>
+
+            <div class="space-y-1.5 mb-4 text-xs text-gray-300">
+              <p><strong class="text-emerald-400">Award:</strong> ${item.amount}</p>
+              <p><strong class="text-emerald-400">Field:</strong> ${item.field}</p>
+              <p><strong class="text-emerald-400">Deadline:</strong> ${item.deadline}</p>
+            </div>
+          </div>
+
+          <div>
+            ${
+              eligible 
+                ? `<button onclick="openApplyModal('${item.id}')" class="w-full bg-emerald-500 hover:bg-emerald-400 text-black font-bold py-2.5 rounded-xl text-xs transition cursor-pointer">
+                    Apply Now
+                   </button>`
+                : `<button disabled class="w-full bg-gray-800 text-gray-500 font-semibold py-2.5 rounded-xl text-xs cursor-not-allowed">
+                    GPA / Major Requirement Unmet
+                   </button>`
+            }
+          </div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      document.getElementById('matchCountText').innerText = `Showing ${matchCount} of ${scholarshipsData.length} opportunities`;
+    }
+
+    function renderAdminPostings() {
+      const container = document.getElementById('adminPostingsList');
+      container.innerHTML = '';
+
+      if (scholarshipsData.length === 0) {
+        container.innerHTML = '<p class="text-xs text-gray-500">No scholarships currently listed in Firestore.</p>';
+        return;
+      }
+
+      scholarshipsData.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'bg-[#030e0a] border border-emerald-950 p-4 rounded-xl flex items-center justify-between gap-4';
+        row.innerHTML = `
+          <div>
+            <h4 class="text-sm font-bold text-white">${item.title}</h4>
+            <p class="text-xs text-gray-400">${item.field} | ${item.amount} | Min GPA: ${item.gpaMin}</p>
+          </div>
+          <button onclick="deleteScholarship('${item.id}')" class="bg-red-500/10 border border-red-500/30 text-red-400 text-xs px-3 py-1.5 rounded-lg hover:bg-red-500/20 transition cursor-pointer">
+            Delete
+          </button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    async function handleAddNewScholarship(e) {
+      e.preventDefault();
+      const title = document.getElementById('adminTitle').value;
+      const amount = document.getElementById('adminAmount').value;
+      const gpaMin = parseFloat(document.getElementById('adminGpa').value);
+      const field = document.getElementById('adminField').value;
+      const deadline = document.getElementById('adminDeadline').value;
+      const description = document.getElementById('adminDesc').value;
+      const reqsInput = document.getElementById('adminReqs').value;
+      
+      const requirements = reqsInput.split(',').map(r => r.trim()).filter(r => r.length > 0);
+
+      const newScholarship = {
+        title,
+        amount,
+        gpaMin,
+        field,
+        deadline,
+        description,
+        requirements: requirements.length ? requirements : ["Meet minimum GPA criteria"],
+        createdAt: new Date().toISOString()
+      };
+
+      try {
+        await window.addDoc(window.collection(window.db, "scholarships"), newScholarship);
+        alert('Scholarship successfully published to your Firestore database!');
+        e.target.reset();
+      } catch (err) {
+        console.error("Error adding document: ", err);
+        alert('Failed to add scholarship. Please check your Firestore security rules.');
+      }
+    }
+
+    async function deleteScholarship(id) {
+      if (confirm('Are you sure you want to delete this scholarship from Firestore?')) {
+        try {
+          await window.deleteDoc(window.doc(window.db, "scholarships", id));
+        } catch (err) {
+          console.error("Error removing document: ", err);
+          alert('Failed to delete scholarship.');
+        }
+      }
+    }
+
+    function openApplyModal(id) {
+      selectedScholarship = scholarshipsData.find(s => s.id === id);
+      if (!selectedScholarship) return;
+
+      document.getElementById('applyModalTitle').innerText = selectedScholarship.title;
+      document.getElementById('applyModalAmount').innerText = `Award Amount: ${selectedScholarship.amount} | Deadline: ${selectedScholarship.deadline}`;
+
+      const reqContainer = document.getElementById('applyRequirementsList');
+      reqContainer.innerHTML = '<strong>Submission Checklist:</strong><ul class="list-disc pl-4 mt-1 space-y-1">' + 
+        selectedScholarship.requirements.map(r => `<li>${r}</li>`).join('') + '</ul>';
+
+      document.getElementById('applyModal').classList.remove('hidden');
+      document.getElementById('applyModal').classList.add('flex');
+    }
+
+    function closeApplyModal() {
+      document.getElementById('applyModal').classList.add('hidden');
+      document.getElementById('applyModal').classList.remove('flex');
+    }
+
+    async function submitApplication(e) {
+      e.preventDefault();
+      const portfolio = document.getElementById('applicantPortfolio').value;
+      const statement = document.getElementById('applicantStatement').value;
+
+      const applicationData = {
+        scholarshipId: selectedScholarship.id,
+        scholarshipTitle: selectedScholarship.title,
+        studentName: currentUser ? currentUser.name : "Student",
+        studentEmail: currentUser ? currentUser.email : "student@example.com",
+        portfolioLink: portfolio,
+        personalStatement: statement,
+        appliedAt: new Date().toISOString()
+      };
+
+      try {
+        await window.addDoc(window.collection(window.db, "applications"), applicationData);
+        alert(`Application successfully submitted and stored in Firestore for ${selectedScholarship.title}!`);
+        closeApplyModal();
+        e.target.reset();
+      } catch (err) {
+        console.error("Error submitting application: ", err);
+        alert('Error saving application to database.');
+      }
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
 </html>

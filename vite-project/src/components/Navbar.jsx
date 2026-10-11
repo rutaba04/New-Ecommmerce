@@ -1,56 +1,55 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
-function Navbar() {
+export default function Navbar({ user, onLogout }) {
+  const navigate = useNavigate();
+
   return (
-    <nav style={styles.navbar}>
-      <div style={styles.brand}>Perfume Store</div>
-      <div style={styles.navLinks}>
-        <Link to="/" style={styles.link}>Home</Link>
-        <Link to="/register" style={styles.link}>Register</Link>
-        <Link to="/login" style={styles.link}>Login</Link>
-        <Link to="/profile" style={styles.link}>Profile</Link>
-        <Link to="/cart" style={styles.link}>Cart</Link>
-        <Link to="/admin" style={styles.adminLink}>Admin</Link>
+    <nav className="bg-white/80 backdrop-blur-md border-b border-emerald-100 sticky top-0 z-50">
+      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <Link to="/" className="flex items-center gap-2 group">
+          <div className="w-10 h-10 bg-emerald-600 rounded-xl flex items-center justify-center text-white font-black shadow-md shadow-emerald-600/20 group-hover:scale-105 transition-transform">
+            🎓
+          </div>
+          <span className="font-extrabold text-lg bg-gradient-to-r from-emerald-700 to-teal-700 bg-clip-text text-transparent">
+            ScholarshipMatch
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-3">
+          {user ? (
+            <div className="flex items-center gap-3">
+              <div className="hidden sm:flex flex-col text-right">
+                <span className="text-sm font-bold text-slate-800">{user.name}</span>
+                <span className="text-xs text-emerald-600 font-medium">GPA: {user.gpa}</span>
+              </div>
+              <button
+                onClick={() => {
+                  onLogout();
+                  navigate("/login");
+                }}
+                className="px-4 py-2 bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 text-sm font-semibold rounded-xl transition-all"
+              >
+                Logout
+              </button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2">
+              <Link
+                to="/login"
+                className="px-4 py-2 text-slate-700 hover:text-emerald-600 text-sm font-semibold transition-colors"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/signup"
+                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-xl shadow-md shadow-emerald-600/20 transition-all"
+              >
+                Get Started
+              </Link>
+            </div>
+          )}
+        </div>
       </div>
     </nav>
   );
 }
-
-const styles = {
-  navbar: {
-    padding: "15px 20px",
-    background: "#222",
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
-    flexWrap: "wrap", // Mobile screen par extra links ko automatically next line me layega
-    gap: "10px",
-  },
-  brand: {
-    color: "#fff",
-    fontSize: "1.2rem",
-    fontWeight: "bold",
-  },
-  navLinks: {
-    display: "flex",
-    flexWrap: "wrap",
-    gap: "15px",
-    alignItems: "center",
-  },
-  link: {
-    color: "white",
-    textDecoration: "none",
-    fontSize: "15px",
-  },
-  adminLink: {
-    color: "#ffc107", // Yellow highlight so Admin is easy to find on mobile
-    textDecoration: "none",
-    fontWeight: "bold",
-    fontSize: "15px",
-    border: "1px solid #ffc107",
-    padding: "4px 8px",
-    borderRadius: "4px",
-  },
-};
-
-export default Navbar;
